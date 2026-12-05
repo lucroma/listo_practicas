@@ -9,6 +9,7 @@ def test_register_creates_user_and_logs_in(client):
         data={
             "name": "Luis",
             "email": "luis@example.com",
+            "dni": "12345678Z",
             "password": "secreto123",
             "confirm": "secreto123",
         },
@@ -26,6 +27,7 @@ def test_register_rejects_duplicate_email(client, user):
         data={
             "name": "Otra",
             "email": user.email,
+            "dni": "12345678Z",
             "password": "secreto123",
             "confirm": "secreto123",
         },

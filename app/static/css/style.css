@@ -40,6 +40,13 @@ body {
   color: #6c757d;
 }
 
+/* Porcentaje grande de la página de progreso */
+.stats-number {
+  font-size: 4rem;
+  font-weight: 700;
+  color: #0d6efd;
+  margin-bottom: 0;
+}
 /* Validación mientras se escribe: JavaScript pone la clase y aquí se decide cómo se ve */
 .error,
 .error:focus {
