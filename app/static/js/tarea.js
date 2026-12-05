@@ -5,25 +5,6 @@ const contador = document.getElementById("contador");
 const vistaPrevia = document.getElementById("vista-previa");
 const maximo = 120;
 
-// Borra las marcas y los mensajes del intento anterior
-function limpiarErrores() {
-    for (const campo of formulario.querySelectorAll(".is-invalid")) {
-        campo.classList.remove("is-invalid");
-    }
-    for (const aviso of formulario.querySelectorAll(".invalid-feedback")) {
-        aviso.remove();
-    }
-}
-
-// Marca un campo en rojo y escribe el mensaje debajo de él
-function mostrarError(campo, mensaje) {
-    campo.classList.add("is-invalid");
-    const aviso = document.createElement("div");
-    aviso.classList.add("invalid-feedback");
-    aviso.textContent = mensaje;
-    campo.parentElement.appendChild(aviso);
-}
-
 function actualizarContador() {
     const largo = campoTitulo.value.length;
     contador.textContent = `${largo}/${maximo}`;
@@ -35,7 +16,7 @@ actualizarContador();
 campoTitulo.addEventListener("input", actualizarContador);
 
 formulario.addEventListener("submit", (evento) => {
-  limpiarErrores();
+  limpiarErrores(formulario);
   const titulo = campoTitulo.value.trim();
 
   if (titulo === "") {
